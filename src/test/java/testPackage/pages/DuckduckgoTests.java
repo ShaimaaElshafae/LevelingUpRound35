@@ -1,31 +1,20 @@
 package testPackage.pages;
 
 import pages.Duckduckgo;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
+import testPackage.pages.template.BaseTest;
 import org.testng.Assert;
-import org.testng.annotations.AfterTest;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import utils.ExcelReader;
 
 
-public class DuckduckgoTests {
-    WebDriver driver;
+public class DuckduckgoTests extends BaseTest {
     Duckduckgo duckduckgoPage;
     String excelPath = "src/test/resources/TestDataExcel.xlsx";
     String sheetName = "Sheet1";
 
-    @BeforeTest
-    public void setup() {
-        // Create ChromeOptions to configure browser behavior
-        ChromeOptions options = new ChromeOptions();
-
-        // Option A: Start maximized
-        options.addArguments("--start-maximized");
-
-        driver= new ChromeDriver(options);
+    @BeforeMethod
+    public void setupDuckduckgo() {
         driver.get("https://duckduckgo.com");
 
         duckduckgoPage = new Duckduckgo(driver);
@@ -84,6 +73,27 @@ Close Google Chrome
         // Assert that the first result link is as expected
         Assert.assertEquals(duckduckgoPage.getFirstResultLink(), expectedLink);
     }
+    /*#4
+    ________________ Moderate ________________
+    Open Mozilla Firefox
+    Navigate to [https://duckduckgo.com/]
+    Search for [TestNG]
+    Assert that the text of the fourth result is [TestNG Tutorial]
+    Close Mozilla Firefox
+
+ */
+    @Test
+    public void testDuckduckgoSearchTestNG() {
+        String searchTerm = ExcelReader.getCellData(excelPath, sheetName, 2, 1);
+        String expectedText = ExcelReader.getCellData(excelPath, sheetName, 2, 2);
+        // Locate the search input field and enter the search query
+        duckduckgoPage.search(searchTerm);
+
+        // Wait for the fourth result to load, then compare its text
+
+        System.out.println("Fourth result text: " + duckduckgoPage.getFourthResultText());
+        Assert.assertEquals(duckduckgoPage.getFourthResultText(), expectedText);
+    }
 
     /*
    5
@@ -113,9 +123,4 @@ Close Google Chrome
 
 
 
-    @AfterTest
-    public void teardown() {
-        driver.quit();
-        System.out.println("Tearing down the test environment...");
-    }
 }

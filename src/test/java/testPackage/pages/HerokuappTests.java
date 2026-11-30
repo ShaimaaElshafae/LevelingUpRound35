@@ -1,28 +1,18 @@
 package testPackage.pages;
 
 import pages.Herokuapp;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
+import testPackage.pages.template.BaseTest;
 import org.testng.Assert;
-import org.testng.annotations.AfterTest;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import utils.ExcelReader;
 
-public class HerokuappTests {
-    WebDriver driver;
+public class HerokuappTests extends BaseTest {
     Herokuapp herokuapp;
     String excelPath = "src/test/resources/TestDataExcel.xlsx";
     String sheetName = "Sheet1";
-    @BeforeTest
-    public void setup() {
-        // Create ChromeOptions to configure browser behavior
-        ChromeOptions options = new ChromeOptions();
-        // Option A: Start maximized
-        options.addArguments("--start-maximized");
-
-        driver = new ChromeDriver(options);
+    @BeforeMethod
+    public void setupHerokuapp() {
         herokuapp=new Herokuapp(driver);
     }
 /*#6
@@ -53,7 +43,7 @@ Close Google Chrome
 */
     @Test
     public void testW3SchoolsHtmlTable() {
-        String expectedCountry = ExcelReader.getCellData(excelPath, sheetName, 4, 2);
+        String expectedCountry = ExcelReader.getCellData(excelPath, sheetName, 5, 2);
         //navigate to the W3Schools HTML Tables page
         driver.get("https://www.w3schools.com/html/html_tables.asp");
         // Assert that the country is Austria
@@ -70,7 +60,7 @@ Close Google Chrome
 */
     @Test
     public void testHerokuappUpload() {
-        String expectedUploadMessage = ExcelReader.getCellData(excelPath, sheetName, 5, 2);
+        String expectedUploadMessage = ExcelReader.getCellData(excelPath, sheetName, 7, 2);
         //navigate to the Herokuapp Upload page
         driver.get("http://the-internet.herokuapp.com/upload");
 
@@ -94,10 +84,5 @@ public void testJQueryUIDragAndDrop() {
         driver.get("https://jqueryui.com/resources/demos/droppable/default.html");
     // Assert that the text has been changed to "Dropped!"
         Assert.assertEquals(herokuapp.performDragAndDrop(), "Dropped!", "The text did not change to 'Dropped!'");
-    }
-    @AfterTest
-    public void teardown() {
-        driver.quit();
-        System.out.println("Tearing down the test environment...");
     }
 }
