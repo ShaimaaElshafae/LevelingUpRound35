@@ -15,9 +15,10 @@ public class DuckduckgoTests extends BaseTest {
 
     @BeforeMethod
     public void setupDuckduckgo() {
-        driver.get("https://duckduckgo.com");
 
-        duckduckgoPage = new Duckduckgo(driver);
+        getDriver().get("https://duckduckgo.com");
+
+        duckduckgoPage = new Duckduckgo(getDriver());
     }
 
 /*

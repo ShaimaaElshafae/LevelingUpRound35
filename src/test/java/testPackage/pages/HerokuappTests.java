@@ -13,7 +13,7 @@ public class HerokuappTests extends BaseTest {
     String sheetName = "Sheet1";
     @BeforeMethod
     public void setupHerokuapp() {
-        herokuapp=new Herokuapp(driver);
+        herokuapp=new Herokuapp(getDriver());
     }
 /*#6
 ________________ Basic ________________
@@ -26,7 +26,7 @@ Close Google Chrome
 
     @Test
     public void testHerokuappCheckboxes() {
-        driver.get("http://the-internet.herokuapp.com/checkboxes");
+        getDriver().get("http://the-internet.herokuapp.com/checkboxes");
 
         // Assert that both checkboxes are checked
         Assert.assertTrue(herokuapp.clickCheckbox1() && herokuapp.clickCheckbox2()
@@ -45,7 +45,7 @@ Close Google Chrome
     public void testW3SchoolsHtmlTable() {
         String expectedCountry = ExcelReader.getCellData(excelPath, sheetName, 5, 2);
         //navigate to the W3Schools HTML Tables page
-        driver.get("https://www.w3schools.com/html/html_tables.asp");
+        getDriver().get("https://www.w3schools.com/html/html_tables.asp");
         // Assert that the country is Austria
         Assert.assertEquals(herokuapp.getCountry(), expectedCountry, "The country for Ernst Handel is not Austria.");
     }
@@ -62,7 +62,7 @@ Close Google Chrome
     public void testHerokuappUpload() {
         String expectedUploadMessage = ExcelReader.getCellData(excelPath, sheetName, 7, 2);
         //navigate to the Herokuapp Upload page
-        driver.get("http://the-internet.herokuapp.com/upload");
+        getDriver().get("http://the-internet.herokuapp.com/upload");
 
         Assert.assertEquals
                 (herokuapp.uploadFile("C:\\Users\\shaim\\OneDrive\\Desktop\\AI TOOLS.png"),
@@ -81,7 +81,7 @@ Close Google Chrome
 @Test
 public void testJQueryUIDragAndDrop() {
 
-        driver.get("https://jqueryui.com/resources/demos/droppable/default.html");
+        getDriver().get("https://jqueryui.com/resources/demos/droppable/default.html");
     // Assert that the text has been changed to "Dropped!"
         Assert.assertEquals(herokuapp.performDragAndDrop(), "Dropped!", "The text did not change to 'Dropped!'");
     }
