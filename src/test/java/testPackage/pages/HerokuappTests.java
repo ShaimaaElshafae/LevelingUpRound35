@@ -65,7 +65,7 @@ Close Google Chrome
         getDriver().get("http://the-internet.herokuapp.com/upload");
 
         Assert.assertEquals
-                (herokuapp.uploadFile("C:\\Users\\shaim\\OneDrive\\Desktop\\AI TOOLS.png"),
+                (herokuapp.uploadFile("src/test/resources/AITOOLS.png"),
                         expectedUploadMessage, "File upload was not successful.");
 
     }
