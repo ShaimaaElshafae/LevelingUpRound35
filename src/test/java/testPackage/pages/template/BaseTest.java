@@ -26,7 +26,11 @@ public abstract class BaseTest {
         switch (browser) {
             case "chrome" -> {
                 ChromeOptions options = new ChromeOptions();
-                options.addArguments("--start-maximized");
+                if (Boolean.parseBoolean(System.getenv("CI"))) {
+                    options.addArguments("--headless=new", "--window-size=1920,1080");
+                } else {
+                    options.addArguments("--start-maximized");
+                }
                 driver.set(new RemoteWebDriver(gridUrl, options));
             }
             case "firefox" -> {
