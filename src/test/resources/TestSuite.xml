@@ -1,5 +1,5 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="LevelingUpRound35 Test Suite" parallel="methods" thread-count="4">
+<suite name="LevelingUpRound35 Test Suite" parallel="classes" thread-count="4">
     <test name="All Selenium TestNG Tasks">
         <classes>
             <class name="testPackage.pages.DuckduckgoTests"/>
