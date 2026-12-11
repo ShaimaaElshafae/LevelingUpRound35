@@ -5,19 +5,19 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.FluentWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import utils.ConfigReader;
+import utils.FluentWaitFactory;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
-import java.time.Duration;
 import java.util.Locale;
 
 public abstract class BaseTest {
     //protected WebDriver driver;
-    protected WebDriverWait wait;
+    protected FluentWait<WebDriver> wait;
     protected static ThreadLocal<RemoteWebDriver> driver = new ThreadLocal<>() ;
     @BeforeMethod
     public void setupBrowser() throws MalformedURLException {
@@ -43,8 +43,7 @@ public abstract class BaseTest {
                     "Unsupported TargetBrowser '" + browser + "' in config.properties. Use chrome or firefox.");
         }
         driver.get().setFileDetector(new LocalFileDetector());
-        //wait = new WebDriverWait((WebDriver) driver, Duration.ofSeconds(10));
-        wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        wait = FluentWaitFactory.forDriver(getDriver());
 
     }
     public static WebDriver getDriver() {

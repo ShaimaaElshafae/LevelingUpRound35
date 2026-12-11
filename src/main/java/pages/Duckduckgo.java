@@ -4,19 +4,19 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.FluentWait;
+import utils.FluentWaitFactory;
 
 public class Duckduckgo {
     private final WebDriver driver;
-    private  final WebDriverWait  wait;
+    private final FluentWait<WebDriver> wait;
 
 
     public  Duckduckgo(WebDriver driver){
 
         this.driver=driver;
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait = FluentWaitFactory.forDriver(driver);
     }
 
     private final By locatorDuckduckgoLogo = By.xpath("//section[1]/a");
@@ -32,21 +32,23 @@ public class Duckduckgo {
     //check if the DuckDuckGo logo is displayed
     public boolean isLogoDisplayed (){
 
-         return wait.until(driver1 -> driver1.findElement(locatorDuckduckgoLogo)).isDisplayed();
+         return wait.until(ExpectedConditions.visibilityOfElementLocated(locatorDuckduckgoLogo)).isDisplayed();
 
     }
 
      public  void search(String query) {
-         wait.until(driver -> driver.findElement(locatorSearchInput)).sendKeys(query + Keys.ENTER);
+         wait.until(ExpectedConditions.elementToBeClickable(locatorSearchInput)).sendKeys(query + Keys.ENTER);
 
      }
     // Locate the first result link and get its href attribute
     public String getFirstResultLink() {
-        return wait.until(driver -> driver.findElement(locatorFirstResultLink).getAttribute("href"));
+        WebElement result = wait.until(ExpectedConditions.visibilityOfElementLocated(locatorFirstResultLink));
+        return result.getAttribute("href");
     }
     // Locate the second result link and get its href attribute
     public String getSecondResultLink() {
-        return wait.until(driver -> driver.findElement(locatorSecondResultLink).getAttribute("href"));
+        WebElement result = wait.until(ExpectedConditions.visibilityOfElementLocated(locatorSecondResultLink));
+        return result.getAttribute("href");
     }
     // Locate the fourth result text and get its value
     public String getFourthResultText() {
