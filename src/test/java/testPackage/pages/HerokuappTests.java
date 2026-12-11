@@ -6,6 +6,7 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import utils.ExcelReader;
+import java.nio.file.Path;
 
 public class HerokuappTests extends BaseTest {
     Herokuapp herokuapp;
@@ -65,7 +66,7 @@ Close Google Chrome
         getDriver().get("http://the-internet.herokuapp.com/upload");
 
         Assert.assertEquals
-                (herokuapp.uploadFile("src/test/resources/AITOOLS.png"),
+                (herokuapp.uploadFile(Path.of("src/test/resources/AITOOLS.png").toAbsolutePath().normalize().toString()),
                         expectedUploadMessage, "File upload was not successful.");
 
     }

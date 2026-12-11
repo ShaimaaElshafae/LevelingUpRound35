@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -41,6 +42,7 @@ public abstract class BaseTest {
             default -> throw new IllegalArgumentException(
                     "Unsupported TargetBrowser '" + browser + "' in config.properties. Use chrome or firefox.");
         }
+        driver.get().setFileDetector(new LocalFileDetector());
         //wait = new WebDriverWait((WebDriver) driver, Duration.ofSeconds(10));
         wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
 
