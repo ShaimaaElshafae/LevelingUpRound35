@@ -9,8 +9,8 @@ import java.time.Duration;
 import java.util.Objects;
 
 public final class FluentWaitFactory {
-    private static final Duration TIMEOUT = Duration.ofSeconds(30);
-    private static final Duration POLLING_INTERVAL = Duration.ofMillis(500);
+    private static final Duration TIMEOUT = Duration.ofSeconds(10);
+    private static final Duration POLLING_INTERVAL = Duration.ofMillis(160);
 
     private FluentWaitFactory() {
     }
